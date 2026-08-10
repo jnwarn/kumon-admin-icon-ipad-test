@@ -3,44 +3,92 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="application-name" content="Administrator Dashboard">
+    <meta name="apple-mobile-web-app-title" content="Administrator Dashboard">
     <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#cfe8fa">
     <title>Administrator Dashboard</title>
+    <link rel="manifest" href="manifest.webmanifest">
     <link
       rel="apple-touch-icon"
       sizes="512x512"
-      href="https://raw.githubusercontent.com/jnwarn/kumon-admin-icon-ipad-test/main/administrator-dashboard.png"
+      href="icons/administrator-dashboard.png"
     >
     <link
       rel="icon"
       type="image/png"
       sizes="512x512"
-      href="https://raw.githubusercontent.com/jnwarn/kumon-admin-icon-ipad-test/main/administrator-dashboard.png"
+      href="icons/administrator-dashboard.png"
     >
+    <script>
+      const administratorUrl =
+        "https://script.google.com/macros/s/AKfycbxBZzVFRzSJ8nl1AgGLtLyCrugqPGTH85eD5fdq3WqQyx22hWlXxcii4e5Vu3EPIgnB/exec?page=administrator";
+      const installedLaunch =
+        window.navigator.standalone === true ||
+        window.matchMedia("(display-mode: standalone)").matches;
+      const manifestLaunch =
+        new URLSearchParams(window.location.search).get("launch") === "1";
+
+      if (installedLaunch || manifestLaunch) {
+        window.location.replace(administratorUrl);
+      }
+    </script>
     <style>
-      html,
-      body,
-      iframe {
-        width: 100%;
-        height: 100%;
-        margin: 0;
-        border: 0;
+      :root {
+        color-scheme: light;
+        font-family: Arial, Helvetica, sans-serif;
+        background: #cfe8fa;
+        color: #154f78;
       }
 
-      html,
       body {
-        overflow: hidden;
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        text-align: center;
       }
 
-      iframe {
-        display: block;
+      main {
+        padding: 32px;
+      }
+
+      img {
+        width: 144px;
+        height: 144px;
+        border-radius: 28px;
+      }
+
+      h1 {
+        margin: 18px 0 8px;
+        font-size: 28px;
+      }
+
+      p {
+        margin: 0 0 22px;
+      }
+
+      a {
+        display: inline-block;
+        padding: 12px 18px;
+        border-radius: 10px;
+        background: #1678bd;
+        color: #ffffff;
+        font-weight: 700;
+        text-decoration: none;
       }
     </style>
   </head>
   <body>
-    <iframe
-      src="https://script.google.com/macros/s/AKfycbxivJPGzcYH6cpqasUnReALiUxOhOUZaNgG9v_bgzjqhESP0c8HvbQ_wprpF9LhpBnd/exec?page=administrator"
-      title="Administrator Dashboard"
-    ></iframe>
+    <main>
+      <img src="icons/administrator-dashboard.png" alt="Kumon Administrator Dashboard icon">
+      <h1>Administrator Dashboard</h1>
+      <p>Add this launcher to the iPad Home Screen.</p>
+      <a href="https://script.google.com/macros/s/AKfycbxBZzVFRzSJ8nl1AgGLtLyCrugqPGTH85eD5fdq3WqQyx22hWlXxcii4e5Vu3EPIgnB/exec?page=administrator">
+        Open Administrator Dashboard
+      </a>
+    </main>
   </body>
 </html>
